@@ -1,0 +1,8 @@
+/* Native reading-column layout; all rules are scoped to the new route pages. */
+.learning-routes { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.5rem 0; }
+.learning-route { min-width:0;padding:.9rem;border:1px solid #71828e70;border-radius:.35rem;overflow-wrap:anywhere; }
+.learning-route h2 { margin-top:0; }
+.experiment-entry { border-bottom:1px solid #71828e70;padding:.6rem 0 1rem;min-width:0;overflow-wrap:anywhere; }
+.learning-route a:focus-visible,.experiment-entry a:focus-visible { outline:3px solid #007eae;outline-offset:3px; }
+.dark .learning-route a:focus-visible,.dark .experiment-entry a:focus-visible { outline-color:#6edaff; }
+@media(max-width:700px) { .learning-routes { grid-template-columns:minmax(0,1fr); } }

@@ -1,8 +1,8 @@
 [
   {
     "file": "grating_physics_numerical_explorer.zip",
-    "sha256": "56788298a6c25773ffaae8a863407d75a06d38a6bc06e6619af59951e018d8fb",
-    "bytes": 460476,
+    "sha256": "80fabd267b09721e3dc5255a738fa61bff71e7702a1f28c1bc81b4a9e9419b6c",
+    "bytes": 460478,
     "entries": 108,
     "entrypoints": [
       "0_scalar_foundations.py",
@@ -25,8 +25,8 @@
   },
   {
     "file": "grating_physics_scripts.zip",
-    "sha256": "498acbfa9c6e2940d666a3146e1a1c9ddca1b5b288ceaffce03888a765f4357b",
-    "bytes": 617161,
+    "sha256": "a2a811d025c78ac14f6d143f9afc46e30a6f9c7bbf9b68b862c2afef7932a100",
+    "bytes": 617982,
     "entries": 241,
     "entrypoints": [
       "8_3a_scalar_asm_propagation.py",

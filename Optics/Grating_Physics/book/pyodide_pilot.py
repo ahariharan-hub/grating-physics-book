@@ -328,10 +328,15 @@ def build():
     check()
 
 
-def serve_static(folder, port, base_url="", same_site=True, report_folder=None):
+def serve_static(folder, port, base_url="", same_site=True, report_folder=None, *, reader_root=None):
     """Serve one book artifact; the server performs no Python computation."""
     get_folder = folder if callable(folder) else lambda: Path(folder)
     report_folder = Path(report_folder) if report_folder else Path(get_folder()).parent.parent
+    from pyodide_assets import content_policy
+    actual_policy = content_policy()
+    if reader_root is not None:
+        from reader_layout import policy
+        actual_policy = policy(actual_policy, reader_root)
     from urllib.parse import urlsplit
     class PreviewHandler(SimpleHTTPRequestHandler):
         extensions_map = dict(SimpleHTTPRequestHandler.extensions_map,
@@ -349,8 +354,7 @@ def serve_static(folder, port, base_url="", same_site=True, report_folder=None):
 
         def end_headers(self):
             if same_site:
-                from pyodide_assets import content_policy
-                self.send_header('Content-Security-Policy', content_policy() +
+                self.send_header('Content-Security-Policy', actual_policy +
                                  '; report-uri ' + base_url + '/__pilot_csp__')
                 self.send_header('Cache-Control', 'no-store')
             super().end_headers()

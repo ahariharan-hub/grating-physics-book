@@ -3,6 +3,13 @@ title: Reader's Guide
 description: Reading paths, exercises and interactive Python sessions.
 ---
 
+(three-learning-routes)=
+## Read, Watch or Explore
+
+Follow the [reading sequence](0_0_Foundations_of_Scalar_Optics.ipynb), browse the [Video Library](video-library.md), or choose a question in [Interactive Experiments](interactive-experiments.md). Each route works independently; none requires completing all 52 notebooks first.
+
+For an experiment, predict what will happen, observe a demonstration where available, read the model and assumptions, then change one numerical control at a time. Video viewing and index browsing do not start Python. The numerical lesson explains how to activate its controls.
+
 ## Finding your way
 
 The [homepage](index.md) gives the chapter overview, and the [Preface](preface.md) introduces the author and teaching approach. On a first reading, begin with [0.0: Foundations of scalar optics](0_0_Foundations_of_Scalar_Optics.ipynb) and follow the numbered sequence. Chapter 0 moves from fields and wave equations to boundaries, propagation and physical gratings.

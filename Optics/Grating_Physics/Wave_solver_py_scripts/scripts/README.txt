@@ -1,6 +1,6 @@
 WORKED-OUT PYTHON EXAMPLES
 
-140 section-wise examples accompany 35 teaching notebooks, 0.1 through 9.2.
+144 section-wise examples accompany 36 teaching notebooks, 0.1 through 9.3.
 Each notebook has four separate programs for its relevant numerical topics.
 See INDEX.md for the complete catalogue. Seven specialist solver scripts are
 also retained at this folder's top level for deeper material/propagation work.
@@ -14,7 +14,7 @@ STRUCTURE
   chapter_8/8_2_01_rectangular_rs_integral.py
   chapter_8/8_2_03_weyl_plane_wave_integral.py
   ...
-  chapter_9/9_2_04_two_dimensional_fft_coefficients.py
+  chapter_9/9_3_04_common_observation_plane.py
 
 The prefix identifies chapter, notebook and example. The examples are individual
 readable implementations, not four parameter settings of one hidden solver.
@@ -63,6 +63,15 @@ Convergence comparisons use a numerical reference, not an exact solution.
 The main notebooks have a Worked-out examples section naming their four files.
 Chapter introductions serve as indexes; they do not get four duplicate examples.
 The numerical_explorer download remains a separate collection for exploration.
+
+CHAPTER 9.3 PREREQUISITES AND SCOPE
+Read 9.1 for the complex exit field, 9.2 for FFT normalization and carrier
+removal, and 0.7 / Appendix 1 for the absorbing scalar grating model. The four
+9.3 examples use a periodic freestanding layer in air and illustrative index
+1.5+0.8i, not fitted chrome data or an isolated single slit. The object plane
+is z=0, the physical exit is z=-h, and the common observation plane is -h-ell.
+Only propagating orders are back-propagated. Increase M separately to assess
+scattering convergence; exact replay checks reference-plane algebra only.
 
 Requirements: NumPy, SciPy, Matplotlib, and ipywidgets because some existing
 propagation helper imports use it. These examples create no widget interfaces

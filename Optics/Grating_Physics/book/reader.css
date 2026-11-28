@@ -1,0 +1,284 @@
+/* Book component: textbook */
+/* Phase 1 textbook layer. Keep book-theme's grids, navigation and runtime intact. */
+:root {
+  --myst-color-link: #225b78;
+  --myst-color-link-hover: #13445e;
+  --myst-color-link-underline: #8cb4c3;
+  --myst-color-active: #225b78;
+  --myst-color-active-bg: #e6eff3;
+  --myst-color-primary: #225b78;
+  --myst-color-primary-hover: #13445e;
+  --myst-color-focus-ring: #28758a;
+  --textbook-ink: #183849;
+  --textbook-muted: #526773;
+  --textbook-rule: #d5e1e6;
+  --textbook-wash: #f4f8fa;
+}
+.dark {
+  --myst-color-link: #93cbdc;
+  --myst-color-link-hover: #c2e5ef;
+  --myst-color-active: #93cbdc;
+  --myst-color-active-bg: #1c3744;
+  --textbook-ink: #e0edf1;
+  --textbook-muted: #a6bdc8;
+  --textbook-rule: #34505d;
+  --textbook-wash: #142b36;
+}
+html { scroll-padding-top: 5rem; }
+.myst-home-link::before {
+  content: '';
+  flex: 0 0 1.75rem;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  margin-inline-end: .6rem;
+  background: url('favicon.ico') center / contain no-repeat;
+}
+article.article { font-size: 1.0625rem; line-height: 1.75; }
+.article h1.myst-fm-block-title {
+  color: var(--textbook-ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 500;
+  font-size: clamp(2rem, 3.3vw, 2.8rem);
+  line-height: 1.18;
+  letter-spacing: -.025em;
+  margin-block: .8rem 1.4rem;
+  text-wrap: balance;
+}
+.article h2 { color: var(--textbook-ink); line-height: 1.35; margin-top: 2.4em; padding-bottom: .4em; border-bottom: 1px solid var(--textbook-rule); }
+.article h3 { color: var(--textbook-ink); line-height: 1.45; margin-top: 1.8em; }
+.article p { margin-block: 1.1em; }
+.article a { text-underline-offset: .18em; }
+.article figure { margin-block: 1.8rem; }
+.article figcaption { color: var(--textbook-muted); line-height: 1.55; }
+.article .katex-display { overflow-x: auto; overflow-y: hidden; padding-block: .55rem; margin-block: 1.4rem; }
+.article details { border: 1px solid var(--textbook-rule); border-radius: .3rem; margin-block: 1.3rem; }
+.article details summary { font-weight: 600; cursor: pointer; }
+.myst-primary-sidebar-toc { font-size: .9rem; line-height: 1.5; }
+.myst-primary-sidebar-toc a[aria-current='page'] { font-weight: 650; }
+/* Reserve a gutter between the desktop navigation scrollbar and the article. */
+@media (min-width: 1280px) {
+  .myst-primary-sidebar-pointer { padding-inline-end: 1.5rem; }
+}
+.myst-top-nav-bar { border-bottom: 1px solid var(--textbook-rule); }
+.textbook-hero { border-top: 3px solid var(--myst-color-link); border-bottom: 1px solid var(--textbook-rule); padding: 1rem 0 1.4rem; margin-bottom: 2.3rem; }
+.textbook-hero > p:first-child { color: var(--textbook-muted); font-size: .74rem; font-weight: 650; letter-spacing: .13em; }
+.textbook-hero > p:nth-child(2) { font-family: Georgia, 'Times New Roman', serif; color: var(--textbook-ink); font-size: 1.3rem; line-height: 1.65; }
+.textbook-hero > p:last-child a { display: inline-block; border: 1px solid var(--myst-color-link); border-radius: .25rem; padding: .55rem .9rem; font-size: .95rem; text-decoration: none; }
+.textbook-hero > p:last-child a:hover { background: var(--textbook-wash); }
+.textbook-chapter { border-left: 3px solid var(--textbook-rule); padding: .1rem 0 .1rem 1.2rem; margin: 1.7rem 0; }
+.textbook-chapter h3 { margin-top: .35rem; }
+.textbook-chapter p { color: var(--textbook-muted); }
+.textbook-chapter ul { margin-block: .8rem; }
+.textbook-chapter li { margin-block: .45rem; }
+a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px solid var(--myst-color-focus-ring); outline-offset: 3px; }
+@media (max-width: 767px) {
+  article.article { font-size: 1rem; line-height: 1.7; }
+  .article h1.myst-fm-block-title { font-size: 2rem; }
+  .textbook-hero > p:nth-child(2) { font-size: 1.15rem; }
+  .textbook-chapter { padding-left: .85rem; }
+  .article h2 { margin-top: 2em; }
+}
+@media print {
+  .textbook-hero { border-top-width: 1px; }
+  .article details { break-inside: avoid; }
+}
+
+/* Book component: notebook-reading */
+/* Browser edition: leave the right margin available to interactive figures. */
+article.article > div:has(> .myst-outline-section) {
+  grid-column: body;
+  position: static !important;
+  height: auto !important;
+  margin: 0 0 1.5rem !important;
+  padding: 0 !important;
+}
+.myst-outline-section {
+  max-inline-size: 78ch;
+  border: 1px solid var(--textbook-rule);
+  border-radius: .3rem;
+}
+.myst-outline-section .myst-outline {
+  position: static !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: .75rem 1rem;
+}
+.myst-outline-section .myst-outline-header { margin-bottom: .5rem; }
+.myst-outline-section[data-state='closed'] .myst-outline-header { margin-bottom: 0; }
+@media (min-width: 768px) {
+  .myst-outline-list { columns: 2; column-gap: 1.5rem; }
+  .myst-outline-item { break-inside: avoid; }
+}
+
+/* Retain the theme's named grid lines for equations, margins and navigation. */
+@media (min-width: 1024px) {
+  .article-grid, .myst-primary-sidebar {
+    --browser-navigation-width: 0rem;
+    --browser-navigation-gap: 0rem;
+    grid-template-columns:
+      [screen-start screen-inset-start page-start] 1rem
+      [page-inset-start] var(--browser-navigation-width)
+      [body-outset-start] var(--browser-navigation-gap)
+      [body-start gutter-left-start] 1rem
+      [body-inset-start] minmax(0, 1fr)
+      [middle-start] minmax(0, 1fr)
+      [gutter-left-end] minmax(0, 1fr) minmax(0, 1fr)
+      [gutter-right-start] minmax(0, 1fr)
+      [middle-end] minmax(0, 1fr)
+      [body-inset-end] 1rem
+      [body-end gutter-right-end body-outset-end page-inset-end page-end] 1rem
+      [screen-inset-end screen-end];
+  }
+}
+@media (min-width: 1280px) {
+  .article-grid, .myst-primary-sidebar {
+    --browser-navigation-width: 13rem;
+    --browser-navigation-gap: 1rem;
+  }
+}
+
+/* Text and notebook outputs share the full available article width. */
+.article p { max-inline-size: none; }
+.article :is(.col-margin, .col-margin-right, .col-margin-right-inset) { grid-column: body; }
+.article .myst-jp-nb-block,
+.article .jp-OutputArea,
+.article .jp-OutputArea-child,
+.article .jp-OutputArea-output {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.article .jp-OutputArea-output {
+  overflow-x: auto;
+}
+.article .jp-OutputArea-output > .jupyter-widgets {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+/* Notebook prose uses a reading column; executable cells and GUIs stay wide.
+   The theme emits a direct spinner child for every notebook-code block,
+   including cells with hidden inputs and cells displaying saved outputs. */
+article.article:has(.myst-jp-nb-block[id]) {
+  --book-reading-width: 56rem;
+  --book-reading-inset: 0rem;
+}
+article.article:has(.myst-jp-nb-block[id]) .myst-fm-block-title,
+article.article:has(.myst-jp-nb-block[id]) .myst-jp-nb-block[id]:not(:has(> .myst-jp-nb-block-spinner)) {
+  inline-size: calc(100% - var(--book-reading-inset));
+  max-inline-size: var(--book-reading-width);
+  margin-inline: var(--book-reading-inset) 0;
+  justify-self: start;
+  box-sizing: border-box;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+article.article:has(.myst-jp-nb-block[id]) .myst-jp-nb-block[id]:not(:has(> .myst-jp-nb-block-spinner)) {
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+article.article:has(.myst-jp-nb-block[id]) .myst-outline-section {
+  inline-size: calc(100% - var(--book-reading-inset));
+  max-inline-size: var(--book-reading-width);
+  margin-inline: var(--book-reading-inset) 0;
+  font-family: system-ui, sans-serif;
+  font-size: .9rem;
+}
+article.article:has(.myst-jp-nb-block[id]) .myst-fm-block {
+  margin-bottom: .75rem;
+}
+article.article:has(.myst-jp-nb-block[id]) > div:has(> .myst-outline-section) {
+  margin-block: .5rem 1rem !important;
+}
+article.article:has(.myst-jp-nb-block[id]):not(:has(.myst-jp-nb-block > .myst-jp-nb-block-spinner)) .myst-jp-nb-toolbar {
+  display: none;
+}
+article.article:has(.myst-fm-block-title) .myst-jp-nb-block[id] > h1 {
+  visibility: hidden;
+  block-size: 0;
+  margin: 0;
+  padding: 0;
+}
+article.article:has(.myst-jp-nb-block[id]) .myst-jp-nb-block[id]:not(:has(> .myst-jp-nb-block-spinner)) :is(h2, h3) {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+  line-height: 1.35;
+}
+article.article:has(.myst-jp-nb-block[id]) .myst-jp-nb-block[id]:not(:has(> .myst-jp-nb-block-spinner)) h2 {
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-top: 2.4rem;
+  font-size: 1.4rem;
+}
+article.article:has(.myst-jp-nb-block[id]) .myst-jp-nb-block[id]:not(:has(> .myst-jp-nb-block-spinner)) p {
+  margin-block: .9em;
+  text-wrap: pretty;
+  hyphens: auto;
+}
+article.article:has(.myst-jp-nb-block[id]) .myst-jp-nb-block[id]:not(:has(> .myst-jp-nb-block-spinner)) table {
+  font-size: .95rem;
+  line-height: 1.55;
+}
+@media (min-width: 768px) {
+  article.article:has(.myst-jp-nb-block[id]) .myst-jp-nb-block[id]:not(:has(> .myst-jp-nb-block-spinner)) p { text-align: justify; }
+}
+@media (min-width: 1280px) {
+  article.article:has(.myst-jp-nb-block[id]) { --book-reading-inset: 2rem; }
+}
+@media (max-width: 767px) {
+  article.article:has(.myst-jp-nb-block[id]) .myst-jp-nb-block[id]:not(:has(> .myst-jp-nb-block-spinner)) { font-size: 1rem; }
+  .myst-home-link { min-inline-size: 0; max-inline-size: calc(100vw - 11rem); }
+  .myst-home-link > span {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+@media print {
+  article.article > div:has(> .myst-outline-section) { display: none; }
+}
+
+/* Book component: video */
+/* All player presentation is scoped; no notebook/code/output layout rules. */
+.video-player { --video-ratio:16/9; --video-bg:#edf1f3; --video-fg:#172a36;
+  --video-border:#71828e; --video-focus:#007eae; margin:1.2rem auto; width:100%; min-width:0; }
+.video-ratio-9-16 { --video-ratio:9/16; max-width:320px; }
+.video-ratio-4-3 { --video-ratio:4/3; }
+.dark .video-player { --video-bg:#182631; --video-fg:#edf1f3; --video-border:#a9bbc8; --video-focus:#6edaff; }
+.video-player > p { margin:0; }
+.video-player > p > a { display:flex; justify-content:center; align-items:center;
+  text-align:center; padding:1rem; box-sizing:border-box; width:100%; aspect-ratio:var(--video-ratio);
+  min-height:202px; color:var(--video-fg); background:var(--video-bg);
+  border:1px solid var(--video-border); border-radius:.35rem; }
+.video-player a:focus-visible { outline:3px solid var(--video-focus); outline-offset:3px; }
+.video-player a { overflow-wrap:anywhere; }
+@media print { .video-player { display:none; } }
+
+/* Book component: library */
+/* Library-only presentation; the shared loader and notebook styles stay intact. */
+.video-library-card { padding:1rem 0 1.4rem; border-bottom:1px solid #71828e70; min-width:0; overflow-wrap:anywhere; }
+.video-library-card h4 { margin-top:.4rem; }
+.video-library-card .video-player { margin:.9rem 0; }
+.video-library-card .video-player > p > a { aspect-ratio:auto; min-height:96px; padding:1.2rem; }
+.video-library-card .video-ratio-9-16 { max-width:280px; }
+.video-library-card .video-ratio-9-16 > p > a { min-height:140px; }
+.video-library-card a:focus-visible { outline:3px solid #007eae; outline-offset:3px; }
+.dark .video-library-card a:focus-visible { outline-color:#6edaff; }
+@media(max-width:400px) { .video-library-card { padding:.65rem 0 1rem; } }
+
+/* Book component: context */
+/* Viewing blocks only. Scientific code, widgets and the accepted library stay unchanged. */
+.video-context { margin:1rem 0; padding:.8rem 0; border-block:1px solid #71828e70; overflow-wrap:anywhere; min-width:0; }
+.video-context .video-player > p > a { aspect-ratio:auto; min-height:96px; }
+.video-context a:focus-visible { outline:3px solid #007eae; outline-offset:3px; }
+.dark .video-context a:focus-visible { outline-color:#6edaff; }
+
+/* Book component: learning */
+/* Native reading-column layout; all rules are scoped to the new route pages. */
+.learning-routes { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.5rem 0; }
+.learning-route { min-width:0;padding:.9rem;border:1px solid #71828e70;border-radius:.35rem;overflow-wrap:anywhere; }
+.learning-route h2 { margin-top:0; }
+.experiment-entry { border-bottom:1px solid #71828e70;padding:.6rem 0 1rem;min-width:0;overflow-wrap:anywhere; }
+.learning-route a:focus-visible,.experiment-entry a:focus-visible { outline:3px solid #007eae;outline-offset:3px; }
+.dark .learning-route a:focus-visible,.dark .experiment-entry a:focus-visible { outline-color:#6edaff; }
+@media(max-width:700px) { .learning-routes { grid-template-columns:minmax(0,1fr); } }

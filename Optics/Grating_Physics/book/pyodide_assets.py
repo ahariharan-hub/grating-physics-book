@@ -452,7 +452,7 @@ def stop_closed_widget_sync(text):
     return text.replace(needle, replacement), text.count(needle)
 
 
-def package_site(html, base_url=''):
+def package_site(html, base_url='', *, reader_root=None):
     """Adapt derived theme assets only; retain guards against upstream changes."""
     html = Path(html)
     manifest = verify()
@@ -530,7 +530,11 @@ def package_site(html, base_url=''):
         raise RuntimeError('Review changed JupyterLite optional contents service-worker plugin.')
     if closed_widget_guards != 2:
         raise RuntimeError('Review changed widget model closure lifecycle.')
-    meta = '<meta http-equiv="Content-Security-Policy" content="' + escape(content_policy(), quote=True) + '">'
+    actual_policy = content_policy()
+    if reader_root is not None:
+        from reader_layout import policy
+        actual_policy = policy(actual_policy, reader_root)
+    meta = '<meta http-equiv="Content-Security-Policy" content="' + escape(actual_policy, quote=True) + '">'
     for path in html.rglob('*.html'):
         text = path.read_text(encoding='utf-8')
         for source, destination in replacements.items():

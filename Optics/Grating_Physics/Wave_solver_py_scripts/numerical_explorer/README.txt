@@ -59,7 +59,7 @@ quadrature, FFT sampling and padding as appropriate; conservation alone does
 not certify convergence. Angular pupil collection alone does not form an image.
 
 The other download, scripts, provides four section-wise worked implementations
-per teaching notebook (0.1-9.2), with notebook/example filenames such as
+per teaching notebook (0.1-9.3), with notebook/example filenames such as
 chapter_0/0_1_01_medium_wavelength.py. It also retains the seven specialist solver
 scripts with matching 8_3a/8_3b/A1/A2 names. Each download includes its own
 wave_optics copy and runs independently.

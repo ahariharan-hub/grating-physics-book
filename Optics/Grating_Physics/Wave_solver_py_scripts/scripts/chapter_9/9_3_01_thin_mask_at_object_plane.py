@@ -22,7 +22,7 @@ M = 24  # Numerical harmonic cutoff, separate from the physical inputs.
 samples = 768
 show_plot = "--no-show" not in sys.argv
 
-# %% NUMERICAL CALCULATION
+# %% SETUP: coordinates, sampling and constants
 k0 = 2*np.pi/lambda_0
 kx_i = k0*np.sin(np.deg2rad(theta_deg))
 D = W_open/d
@@ -35,6 +35,7 @@ orders = np.arange(-M, M+1)
 kx = kx_i+2*np.pi*orders/d
 beta = np.sqrt((k0**2-kx**2).astype(complex))
 keep = (abs(beta.imag) < 1e-12) & (beta.real > 1e-12)
+# %% NUMERICAL CALCULATION
 t_m = D*np.sinc(orders*D)
 thin_projected = t_m[keep] @ np.exp(1j*kx[keep, None]*x)
 # Remove the incident carrier before applying a one-cell FFT.
@@ -48,6 +49,7 @@ assert 0 < W_open <= d and samples > 2*M
 # Sampling error decreases when samples is increased; it is not solver error.
 fft_error = np.max(abs(t_fft-t_m))
 assert fft_error < 2/samples
+# %% NUMERICAL SUMMARY
 print(f'D = W_open/d = {D:g}; propagating orders: {orders[keep]}')
 print(f'Maximum sampled versus analytical mask-coefficient difference: {fft_error:.3e}')
 print('The exact boundary is binary. Its propagating projection is smooth and can ring.')

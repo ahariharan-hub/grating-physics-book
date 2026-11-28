@@ -10,11 +10,15 @@ project:
       ref: main
   toc:
   - file: index.md
-    title: About this book
+    title: Home
   - file: preface.md
     title: Preface
   - file: reader-guide.md
     title: Reader's Guide
+  - file: video-library.md
+    title: Video Library
+  - file: interactive-experiments.md
+    title: Interactive Experiments
   - title: 0. Foundations of scalar optics
     children:
     - title: Fields and wave equations
@@ -124,7 +128,7 @@ project:
     - file: 8_1_Physical_Pictures_Behind_Scalar_Field_Propagation.ipynb
       title: 8.1 Physical pictures of propagation
     - file: 8_2_Rayleigh_Sommerfeld_Propagation.ipynb
-      title: 8.2 Rayleigh–Sommerfeld propagation
+      title: "8.2 Rayleigh\u2013Sommerfeld propagation"
     - file: 8_3_ASM_Fresnel_and_Fraunhofer_Propagation.ipynb
       title: 8.3 ASM, Fresnel and Fraunhofer
   - title: 9. Complex exit fields and numerical experiments
@@ -162,5 +166,5 @@ site:
   options:
     logo_text: Scalar theory of grating diffraction
     favicon: assets/favicon.ico
-    style: assets/textbook.css
+    style: book/reader.css
     outline_maxdepth: 2

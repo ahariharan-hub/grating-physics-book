@@ -58,6 +58,7 @@ from_fft *= np.exp(-2j*np.pi*m*x[0]/d)
 fft_error = np.max(abs(from_fft-thick))
 assert fft_error < 1e-12
 assert abs(solution.energy_balance-1) < 1e-8
+# %% NUMERICAL SUMMARY
 print('Both coefficient sets use z_obj=0 and the same incident phase.')
 print(' m       thick equivalent C_m          ideal t_m           |difference|   delta phase')
 for order, thick_c, thin_c, error, phase in zip(m, thick, thin, abs(difference), phase_difference):

@@ -58,15 +58,30 @@ for path in archives:
     with zipfile.ZipFile(path) as archive:
         assert archive.testzip() is None, path.name
 layout = {}
+reader = None
 style = config.get('site', {}).get('options', {}).get('style')
 if style:
     html_root = BUILD / 'public-pilot/_build/html'
     css = (ROOT / style).read_bytes().replace(b'\r\n', b'\n')
-    assert any(p.read_bytes().replace(b'\r\n', b'\n') == css for p in html_root.rglob('*.css')), 'Custom stylesheet missing from the built site.'
+    if (ROOT/'book/reader-release.json').is_file():
+        from reader_layout import state
+        reader = state(ROOT)
+        assert style == 'book/reader.css'
+        assert (html_root/'myst-theme.css').read_bytes().replace(b'\r\n',b'\n') == b'/* User Provided Stylesheet */\n\n'+css, 'Composed reading stylesheet missing or changed.'
+    else:
+        assert any(p.read_bytes().replace(b'\r\n', b'\n') == css for p in html_root.rglob('*.css')), 'Custom stylesheet missing from the built site.'
     homepage = (html_root / 'index.html').read_text(encoding='utf-8')
-    assert 'textbook-hero' in homepage and 'Explore the book' in homepage
+    assert 'textbook-hero' in homepage
     assert '52 notebooks' in homepage and 'Appendices and practical resources' in homepage
-    assert 'Begin with 0.0: Foundations of scalar optics' in homepage
+    if reader:
+        assert 'Reading map' in homepage and 'learning-routes' in homepage
+        for label in ('Start with the foundations', 'Open the Video Library', 'Browse interactive experiments'):
+            assert label in homepage, ('Accepted learning route missing', label)
+        for slug in ('video-library', 'interactive-experiments'):
+            assert (html_root/slug/'index.html').is_file(), ('Missing reader route', slug)
+    else:
+        assert 'Explore the book' in homepage
+        assert 'Begin with 0.0: Foundations of scalar optics' in homepage
     assert (html_root / 'foundations-of-scalar-optics/index.html').is_file(), 'Notebook 0.0 must remain accessible from the new homepage.'
     layout = dict(homepage='passed', nested_navigation='passed', custom_stylesheet='bundled')
 scan_public(BUILD / 'public-pilot/_build/html')

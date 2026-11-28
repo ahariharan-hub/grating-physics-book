@@ -61,6 +61,7 @@ relative_thin_error = np.linalg.norm(thin_field-thick_direct)/np.linalg.norm(thi
 # %% CHECK AND INTERPRET
 assert relative_replay_error < 1e-12
 assert abs(solution.energy_balance-1) < 1e-8
+# %% NUMERICAL SUMMARY
 print(f'z_ref = -h-ell = {z_ref:g} um; propagating orders: {m}')
 print(f'Replay versus direct thick field: {relative_replay_error:.3e}')
 print(f'Thin versus thick relative complex-field difference: {relative_thin_error:.3e}')

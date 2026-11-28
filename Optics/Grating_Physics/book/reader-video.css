@@ -1,0 +1,14 @@
+/* All player presentation is scoped; no notebook/code/output layout rules. */
+.video-player { --video-ratio:16/9; --video-bg:#edf1f3; --video-fg:#172a36;
+  --video-border:#71828e; --video-focus:#007eae; margin:1.2rem auto; width:100%; min-width:0; }
+.video-ratio-9-16 { --video-ratio:9/16; max-width:320px; }
+.video-ratio-4-3 { --video-ratio:4/3; }
+.dark .video-player { --video-bg:#182631; --video-fg:#edf1f3; --video-border:#a9bbc8; --video-focus:#6edaff; }
+.video-player > p { margin:0; }
+.video-player > p > a { display:flex; justify-content:center; align-items:center;
+  text-align:center; padding:1rem; box-sizing:border-box; width:100%; aspect-ratio:var(--video-ratio);
+  min-height:202px; color:var(--video-fg); background:var(--video-bg);
+  border:1px solid var(--video-border); border-radius:.35rem; }
+.video-player a:focus-visible { outline:3px solid var(--video-focus); outline-offset:3px; }
+.video-player a { overflow-wrap:anywhere; }
+@media print { .video-player { display:none; } }

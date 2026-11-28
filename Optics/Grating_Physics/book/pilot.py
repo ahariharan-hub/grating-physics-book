@@ -154,6 +154,13 @@ def build():
         if path.exists():
             remove_generated(path, BUILD / 'public-pilot')
     subprocess.run([executable(), 'build', '--html'], cwd=folder, check=True)
+    from reader_layout import state, finish, audit
+    if state(ROOT):
+        base = os.environ.get('BASE_URL', '').rstrip('/')
+        finish(folder/'_build/html', 'binder', base, ROOT)
+        slugs = ['' if p.parent == folder/'_build/html' else p.parent.relative_to(folder/'_build/html').as_posix()
+                 for p in (folder/'_build/html').rglob('index.html')]
+        audit(folder, 'binder', base, slugs, root=ROOT, media=state(ROOT)['has_embeds'])
     # Provider verification files must retain their exact names and bytes at
     # the deployed artifact root, without MyST rendering or theme wrappers.
     for name in PUBLIC_VERIFICATION_FILES:
@@ -234,7 +241,7 @@ def reset_preview_kernels():
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=('execute', 'build', 'preview', 'scan'))
+    parser.add_argument('command', choices=('execute', 'build', 'preview', 'scan', 'reset'))
     args = parser.parse_args()
-    {'execute': execute, 'build': build, 'preview': preview,
+    {'execute': execute, 'build': build, 'preview': preview, 'reset': reset_preview_kernels,
      'scan': lambda: scan_public(BUILD / 'public-pilot/_build/html')}[args.command]()

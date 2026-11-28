@@ -57,6 +57,7 @@ replayed_exit = (equivalent_coefficients*np.exp(1j*beta*h)) @ basis
 relative_error = np.linalg.norm(replayed_exit-exit_propagating)/np.linalg.norm(exit_propagating)
 assert relative_error < 1e-12
 assert abs(solution.energy_balance-1) < 1e-8
+# %% NUMERICAL SUMMARY
 print(f'Propagating orders: {m}; exit replay difference: {relative_error:.3e}')
 print('The equivalent outgoing field is not the actual total field at the material top.')
 print('The complete exit field contains evanescent orders; the object comparison excludes them.')

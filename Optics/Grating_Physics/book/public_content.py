@@ -60,7 +60,8 @@ PUBLIC_NOTEBOOKS = (
     'Appendix_4_How_to_Use_FFTs_in_Python.ipynb',
     'Appendix_5_Formulae_Sheet.ipynb',
 )
-PUBLIC_MARKDOWN = ('index.md', 'preface.md', 'reader-guide.md', 'Downloads.md')
+PUBLIC_MARKDOWN = ('index.md', 'preface.md', 'reader-guide.md', 'Downloads.md',
+                   'video-library.md', 'interactive-experiments.md')
 PUBLIC_VERIFICATION_FILES = ('google1303afcb50127b73.html',)
 PUBLIC_HELPERS = {'pilot.py', 'execution_cache.py', 'public_content.py', 'validation_tests.py', 'check_build.py',
                   'check_solutions.py', 'check_boundary.py', 'check_propagation.py',
@@ -69,7 +70,9 @@ PUBLIC_HELPERS = {'pilot.py', 'execution_cache.py', 'public_content.py', 'valida
                   'pyodide_static.py', 'pyodide_validate.py', 'pyodide_notebook.mjs',
                   'browser-layout.css', 'plotly-widget-layout.js',
                   'compact-order-interference.py', 'phase-geometry-markdown.py',
-                  'release.py', 'PYODIDE.md'}
+                  'release.py', 'PYODIDE.md', 'reader_layout.py', 'reader-release.json',
+                  'reader.css', 'reader-video.css', 'reader-library.css',
+                  'reader-context.css', 'reader-learning.css', 'video-player.js'}
 ASSET_TYPES = {'.svg', '.png', '.jpg', '.jpeg', '.gif', '.webp', '.css', '.woff', '.woff2', '.ico'}
 
 
@@ -134,11 +137,16 @@ def markdown_links(text):
     yield from re.findall(r'\{download\}`[^`<>]*<([^>]+)>`', text)
 
 
-def check_readers(root, available=None):
+def check_readers(root, available=None, *, reader_root=None):
     """Reject internal-document links before staging or any public sync writes."""
     root = Path(root).resolve()
     available = set(available) if available is not None else None
     problems = []
+    routes = {}
+    manifest_root = Path(reader_root).resolve() if reader_root is not None else root
+    if (manifest_root/'book/reader-release.json').is_file():
+        from reader_layout import state
+        routes = state(manifest_root)['route_sources']
     names = [*PUBLIC_NOTEBOOKS, *PUBLIC_MARKDOWN]
     names.extend(p.relative_to(root).as_posix() for p in (root/'Wave_solver_py_scripts').rglob('*.md')
                  if is_public_source(p.relative_to(root)))
@@ -161,7 +169,8 @@ def check_readers(root, available=None):
             parsed = urlsplit(url.strip('<>'))
             if parsed.scheme or parsed.netloc or not parsed.path:
                 continue
-            target = (path.parent / unquote(parsed.path)).resolve()
+            routed = routes.get(unquote(parsed.path))
+            target = (root/routed).resolve() if routed else (path.parent / unquote(parsed.path)).resolve()
             try:
                 rel = target.relative_to(root).as_posix()
             except ValueError:

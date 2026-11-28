@@ -1,0 +1,5 @@
+/* Viewing blocks only. Scientific code, widgets and the accepted library stay unchanged. */
+.video-context { margin:1rem 0; padding:.8rem 0; border-block:1px solid #71828e70; overflow-wrap:anywhere; min-width:0; }
+.video-context .video-player > p > a { aspect-ratio:auto; min-height:96px; }
+.video-context a:focus-visible { outline:3px solid #007eae; outline-offset:3px; }
+.dark .video-context a:focus-visible { outline-color:#6edaff; }

@@ -1,0 +1,10 @@
+/* Library-only presentation; the shared loader and notebook styles stay intact. */
+.video-library-card { padding:1rem 0 1.4rem; border-bottom:1px solid #71828e70; min-width:0; overflow-wrap:anywhere; }
+.video-library-card h4 { margin-top:.4rem; }
+.video-library-card .video-player { margin:.9rem 0; }
+.video-library-card .video-player > p > a { aspect-ratio:auto; min-height:96px; padding:1.2rem; }
+.video-library-card .video-ratio-9-16 { max-width:280px; }
+.video-library-card .video-ratio-9-16 > p > a { min-height:140px; }
+.video-library-card a:focus-visible { outline:3px solid #007eae; outline-offset:3px; }
+.dark .video-library-card a:focus-visible { outline-color:#6edaff; }
+@media(max-width:400px) { .video-library-card { padding:.65rem 0 1rem; } }

@@ -176,6 +176,10 @@ def source_hashes():
 
 
 def browser_stylesheet():
+    from reader_layout import state, stylesheet
+    reader = state(ROOT)
+    if reader:
+        return stylesheet('pyodide', ROOT, media=reader['has_embeds'])
     return widget_stylesheet() + '\n' + (ROOT / 'book/browser-layout.css').read_text(encoding='utf-8')
 
 
@@ -385,10 +389,16 @@ def check():
         text = page.read_text(encoding='utf-8')
         assert not re.search(r'<(?:link|script)[^>]+(?:href|src)=[\"\']https?://', text), page
         assert 'Content-Security-Policy' in text, page
-    check_readers(STAGE)
+    check_readers(STAGE, reader_root=ROOT)
     exported_style = (HTML / 'myst-theme.css').read_text(encoding='utf-8')
     staged_style = (STAGE / 'assets/browser-widgets.css').read_text(encoding='utf-8')
-    assert staged_style.endswith((ROOT / 'book/browser-layout.css').read_text(encoding='utf-8'))
+    from reader_layout import state, audit
+    reader = state(ROOT)
+    if reader:
+        slugs = ['' if p.parent == HTML else p.parent.relative_to(HTML).as_posix() for p in HTML.rglob('index.html')]
+        audit(STAGE, 'pyodide', profile['base_url'], slugs, root=ROOT, media=reader['has_embeds'])
+    else:
+        assert staged_style.endswith((ROOT / 'book/browser-layout.css').read_text(encoding='utf-8'))
     assert exported_style.startswith('/* User Provided Stylesheet */\n\n')
     assert exported_style.removeprefix('/* User Provided Stylesheet */\n\n') == staged_style
     plotly_figures = check_exported_figures(STAGE, HTML, profile['notebooks'], profile['base_url'])
@@ -437,7 +447,9 @@ def render(base_url):
     if result.returncode:
         raise RuntimeError('Book build failed; see ' + str(log))
     shutil.copytree(STAGE / '_public', HTML / '_public', dirs_exist_ok=True)
-    package_site(HTML, base_url)
+    package_site(HTML, base_url, reader_root=ROOT)
+    from reader_layout import finish
+    finish(HTML, 'pyodide', base_url, ROOT)
     publish_snapshot(base_url)
 
 
@@ -445,7 +457,7 @@ def publish_snapshot(base_url):
     check()
     # Preview only completed, verified snapshots. Rebuilding must not serve the
     # renderer's intermediate HTML while it still contains CDN references.
-    snapshot = WORK / 'served' / uuid.uuid4().hex
+    snapshot = WORK / 'served' / uuid.uuid4().hex[:12]
     shutil.copytree(HTML, snapshot)
     pointer = WORK / 'preview.json'
     temporary = pointer.with_suffix('.tmp')
@@ -480,7 +492,7 @@ def main():
             if current['base_url'] != selected['base_url']:
                 raise RuntimeError('Restart preview after changing the deployment base URL')
             return directory
-        serve_static(completed_snapshot, args.port, selected['base_url'], True, WORK)
+        serve_static(completed_snapshot, args.port, selected['base_url'], True, WORK, reader_root=ROOT)
 
 
 if __name__ == '__main__':

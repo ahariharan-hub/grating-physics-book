@@ -12,8 +12,47 @@ site:
 
 Explore scalar grating diffraction, from optical fields and diffraction orders to propagation, numerical experiments and the connection to imaging.
 
-[Begin with 0.0: Foundations of scalar optics](0_0_Foundations_of_Scalar_Optics.ipynb)
+Choose a route below. Move between theory, real observations and numerical exploration whenever a question leads you there.
 :::
+
+::::{div}
+:class: learning-routes
+
+:::{div}
+:class: learning-route
+
+## Read
+
+Develop the physical ideas, mathematical models and worked examples.
+
+[Start with the foundations](0_0_Foundations_of_Scalar_Optics.ipynb)
+:::
+
+:::{div}
+:class: learning-route
+
+## Watch
+
+Observe real optical experiments, then compare animations and optional lectures.
+
+[Open the Video Library](video-library.md)
+:::
+
+:::{div}
+:class: learning-route
+
+## Explore
+
+Choose a physical question and investigate it with existing numerical experiments.
+
+[Browse interactive experiments](interactive-experiments.md)
+:::
+
+::::
+
+Reading, browsing this index and selecting videos require no Python session. Numerical controls run after you activate Python on the selected lesson.
+
+[How to use the three routes](reader-guide.md#three-learning-routes)
 
 ## About this book
 
@@ -25,7 +64,7 @@ Read the explanations and figures at your own pace, or activate the Python examp
 
 [Meet the author and read about the approach in the Preface](preface.md). For navigation, exercises and live examples, see the [Reader's Guide](reader-guide.md).
 
-## Explore the book
+## Reading map
 
 **Choose how Python runs:** the [browser Python edition](https://ahariharan-hub.github.io/grating-physics-book/pyodide/) performs calculations on your computer. The [Binder edition](https://ahariharan-hub.github.io/grating-physics-book/) uses a remote Python session. Both editions contain the same lessons and require no Python installation.
 
