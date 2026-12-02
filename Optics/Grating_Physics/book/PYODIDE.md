@@ -63,7 +63,7 @@ Wide widget outputs scroll within their own output area on
 smaller screens. These styles are kept in `book/browser-layout.css` and are not
 applied to the Binder edition.
 
-All 52 selected notebooks use the reviewed reading layout. Markdown cells have
+All 54 selected notebooks use the reviewed reading layout. Markdown cells have
 a serif reading column up to 56rem (896px) wide, close to the navigation. The
 theme's direct notebook-code spinner marker distinguishes executable cells
 from Markdown, including Markdown containing fenced examples. Code cells and

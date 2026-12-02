@@ -22,7 +22,7 @@ The emphasis is on understanding the physics by connecting equations to interact
 
 ## Contents
 
-The textbook currently contains **52 Jupyter notebooks**, organized into:
+The textbook currently contains **54 Jupyter notebooks**, organized into:
 
 | Chapter | Topic |
 |---|---|
@@ -37,9 +37,9 @@ The textbook currently contains **52 Jupyter notebooks**, organized into:
 | 8 | Scalar Field Propagation |
 | 9 | Complex Exit Fields and Numerical Experiments |
 
-The book also includes a closing synthesis connecting diffraction to imaging, five mathematical and computational appendices, and downloadable Python experiments.
+The book also includes a closing synthesis connecting diffraction to imaging, six mathematical and computational appendices, and downloadable Python experiments.
 
-*Chapter 9 contains lessons 9.0–9.3, including the comparison of thin and thick mask exit fields.*
+*Chapter 9 contains lessons 9.0–9.4, including thin/thick mask comparisons and Gaussian illumination of a periodic grating.*
 
 ## Interactive notebooks
 

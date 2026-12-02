@@ -67,7 +67,7 @@ def image(figure,axis,values,extent,colorbars,*,title,label,cmap='inferno',**kwa
 
 class Explorer:
     """Pending sliders; one compute on Apply, one on Reset; callbacks owned here."""
-    def __init__(self,parameters,controls,compute,draw,shape,title,*,plot_bottom=.28,status_y=.215):
+    def __init__(self,parameters,controls,compute,draw,shape,title,*,plot_bottom=.28,status_y=.215,control_top=.19):
         import matplotlib.pyplot as plt
         from matplotlib.widgets import Slider,Button
         self.initial=dict(parameters);self.parameters=dict(parameters)
@@ -81,7 +81,7 @@ class Explorer:
         self.sliders={}
         for i,(key,label,low,high,step) in enumerate(controls):
             value=self.initial[key]
-            axis=self.figure.add_axes([.15+(i%2)*.46,.19-(i//2)*.047,.28,.022])
+            axis=self.figure.add_axes([.15+(i%2)*.46,control_top-(i//2)*.047,.28,.022])
             self.sliders[key]=Slider(axis,label,min(low,value),max(high,value),valinit=value,valstep=step)
         self.apply=Button(self.figure.add_axes([.37,.025,.12,.04]),'Apply')
         self.reset=Button(self.figure.add_axes([.52,.025,.12,.04]),'Reset')
@@ -129,14 +129,14 @@ class Explorer:
         plt.close(self.figure)
 
 
-def run(parameters,controls,compute,draw,shape,title,*,interactive=True,plot_backend='QtAgg',plot_bottom=.28,status_y=.215):
+def run(parameters,controls,compute,draw,shape,title,*,interactive=True,plot_backend='QtAgg',plot_bottom=.28,status_y=.215,control_top=.19):
     import matplotlib
     if not interactive:matplotlib.use('Agg')
     elif plot_backend is not None:matplotlib.use(plot_backend)
     import matplotlib.pyplot as plt
     plt.rcParams.update({'lines.linewidth':2.2,'lines.markersize':6,'font.size':10})
     if title in _instances:_instances[title].close()
-    explorer=Explorer(parameters,controls,compute,draw,shape,title,plot_bottom=plot_bottom,status_y=status_y)
+    explorer=Explorer(parameters,controls,compute,draw,shape,title,plot_bottom=plot_bottom,status_y=status_y,control_top=control_top)
     _instances[title]=explorer
     print(title)
     print(explorer.result.get('caption',''))

@@ -141,6 +141,8 @@ project:
       title: 9.2 Sampling fields and spectra
     - file: 9_3_Thin_and_Thick_Mask_Exit_Field_Comparison.ipynb
       title: 9.3 Thin and thick mask exit-field comparison
+    - file: 9_4_Gaussian_Illumination_and_the_Starting_Field.ipynb
+      title: 9.4 Gaussian illumination and the starting field
   - title: Closing synthesis
     children:
     - file: Closing_0_From_Diffraction_to_Imaging.ipynb
@@ -157,6 +159,8 @@ project:
       title: A4. Using FFTs in Python
     - file: Appendix_5_Formulae_Sheet.ipynb
       title: A5. Formulae sheet
+    - file: Appendix_6_Gaussian_Beams.ipynb
+      title: A6. Gaussian beams
   - file: Downloads.md
     title: Downloads
   description: An interactive textbook on scalar optics, diffraction and physical

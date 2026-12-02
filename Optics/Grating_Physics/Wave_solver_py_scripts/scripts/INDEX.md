@@ -313,3 +313,11 @@ The independent ideal-mask coefficient exercise has no material-solver cutoff.
 - [9_3_02_thick_exit_to_object_plane.py](chapter_9/9_3_02_thick_exit_to_object_plane.py) — Bring the thick exit field back to the object plane.
 - [9_3_03_compare_complex_orders.py](chapter_9/9_3_03_compare_complex_orders.py) — Compare complex thin and thick coefficients at the object plane.
 - [9_3_04_common_observation_plane.py](chapter_9/9_3_04_common_observation_plane.py) — Propagate both predictions to a common observation plane and verify the thick replay.
+
+<a id="notebook-9-4"></a>
+## Notebook 9.4
+
+- [9_4_01_gaussian_waist_exit_field.py](chapter_9/9_4_01_gaussian_waist_exit_field.py) — Construct the Gaussian-illuminated exit field.
+- [9_4_02_analytical_gaussian_spectrum.py](chapter_9/9_4_02_analytical_gaussian_spectrum.py) — Evaluate and independently validate the analytical spectrum.
+- [9_4_03_oblique_gaussian_illumination.py](chapter_9/9_4_03_oblique_gaussian_illumination.py) — Compare phase tilt with the full tilted Gaussian field.
+- [9_4_04_displaced_grating.py](chapter_9/9_4_04_displaced_grating.py) — Move the grating relative to a fixed waist.

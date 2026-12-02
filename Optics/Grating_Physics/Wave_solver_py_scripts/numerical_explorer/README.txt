@@ -28,6 +28,7 @@ NUMERICAL-EXPLORER NUMBERING
 8_field_propagation.py         8.1-8.3: Green response, RS, Weyl, kernels and ASM
 8_3a_scalar_asm_propagation.py  Extended 8.3: full 2D prescribed-aperture propagation
 8_3b_talbot_propagation.py      Extended 8.3: periodic thin-mask recurrence
+9_4_gaussian_illumination.py  9.4: waist, phase tilt, full tilt and grating position
 A1_1_scalar_fmm_grating.py     Appendix 1: lossless scalar/TE FMM
 A1_2_absorbing_fmm_grating.py  Appendix 1: absorber and ideal-mask comparison
 A1_3_fmm_convergence.py        Appendix 1: Fourier-basis convergence
@@ -59,7 +60,18 @@ quadrature, FFT sampling and padding as appropriate; conservation alone does
 not certify convergence. Angular pupil collection alone does not form an image.
 
 The other download, scripts, provides four section-wise worked implementations
-per teaching notebook (0.1-9.3), with notebook/example filenames such as
+per teaching notebook (0.1-9.4), with notebook/example filenames such as
 chapter_0/0_1_01_medium_wavelength.py. It also retains the seven specialist solver
 scripts with matching 8_3a/8_3b/A1/A2 names. Each download includes its own
 wave_optics copy and runs independently.
+
+CHAPTER 9.4
+The Gaussian explorer uses four model selections: 1 waist, 2 prescribed phase
+tilt, 3 physically tilted beam (including Gouy phase), 4 displaced grating.
+Angle acts in models 2/3; s_g/z_R acts in model 4. Medium wavelength is fixed
+in the editable block. The model is paraxial in beam coordinates; incidence
+angle and beam divergence are different quantities. Spectra are boundary-field
+spectra normalized to their own peaks, not transmitted power efficiencies.
+Full physical tilt uses aperture quadrature; other models use analytical sums.
+  python Wave_solver_py_scripts/numerical_explorer/9_4_gaussian_illumination.py --headless --all
+  python Wave_solver_py_scripts/numerical_explorer/9_4_gaussian_illumination.py --example 3

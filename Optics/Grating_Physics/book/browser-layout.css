@@ -155,3 +155,10 @@ article.article:has(.myst-jp-nb-block[id]) .myst-jp-nb-block[id]:not(:has(> .mys
 @media print {
   article.article > div:has(> .myst-outline-section) { display: none; }
 }
+.article [id="49d36b3a"] [data-name="safe-output-image"] img {
+  /* MyST omits the notebook PNG display-width metadata for this spectrum plot. */
+  inline-size: 1056px;
+  max-inline-size: 100%;
+  block-size: auto;
+  margin-inline: auto;
+}

@@ -1,6 +1,6 @@
 WORKED-OUT PYTHON EXAMPLES
 
-144 section-wise examples accompany 36 teaching notebooks, 0.1 through 9.3.
+148 section-wise examples accompany 37 teaching notebooks, 0.1 through 9.4.
 Each notebook has four separate programs for its relevant numerical topics.
 See INDEX.md for the complete catalogue. Seven specialist solver scripts are
 also retained at this folder's top level for deeper material/propagation work.

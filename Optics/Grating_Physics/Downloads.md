@@ -11,7 +11,7 @@ Keep the extracted folder structure together.
 
 ## Numbering and coverage
 
-The numerical-explorer collection has 16 interactive programs. Its chapter files are:
+The numerical-explorer collection has 17 interactive programs. Its chapter files are:
 
 | Chapter | Filename | Topic |
 | --- | --- | --- |
@@ -24,10 +24,11 @@ The numerical-explorer collection has 16 interactive programs. Its chapter files
 | 6 | `6_field_to_intensity.py` | Exposure averaging and detector intensity |
 | 7 | `7_interference.py` | Coherence, grating-order interference and overlap |
 | 8 | `8_field_propagation.py` | Scalar propagation kernels and Fourier components |
+| 9.4 | `9_4_gaussian_illumination.py` | Gaussian mask illumination, tilt and grating position |
 
 The numerical chapter explorers provide 36 numbered setups linked to subnotebooks
-0.1–8.3. The scripts collection instead provides **144 worked examples**, four for
-each teaching notebook from **0.1 through 9.3**, plus seven specialist solver scripts.
+0.1–8.3, plus four Gaussian-illumination cases for 9.4. The scripts collection instead provides **148 worked examples**, four for
+each teaching notebook from **0.1 through 9.4**, plus seven specialist solver scripts.
 It is organized by chapter, with filenames identifying notebook and example:
 
 ```text

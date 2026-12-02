@@ -1,4 +1,4 @@
-"""Thin-mask exit-field views for Notebook 9.1.
+"""Thin-mask exit-field views for Notebooks 9.1 and 9.4.
 
 The main example reuses the binary mask and incident wave from Lesson 2.2.
 A smooth three-harmonic mask is retained for an optional exact order-sum check.
@@ -13,18 +13,24 @@ from matplotlib.backends.backend_agg import FigureCanvasAgg
 
 from .grating_intro import GratingSurfaceExplorer, amplitude_grating, _close_widget_tree
 from .plotting import figure_png
+from .thin_mask_illumination import ThinMaskIlluminationMixin
 
 
-class ThinMaskExitFieldExplorer:
+class ThinMaskExitFieldExplorer(ThinMaskIlluminationMixin):
     """Add the thin-mask product to the Lesson 2.2 view over a fixed 10 µm.
 
     Period and open duty fraction set the geometry. Wavelength, angle,
     coordinates, mask and phase are shared with the incoming-wave view.
     The period control uses nanometres; plotted lengths use micrometres; A_i=1.
     The comparison repeats the central cell without its inter-cell Bloch phase.
+    Set illumination_controls=True for the 9.4 plane/Gaussian waist comparison.
     """
 
-    def __init__(self):
+    def __init__(self, *, illumination_controls=False):
+        self._illumination_controls = illumination_controls
+        if illumination_controls:
+            self._init_illumination_view()
+            return
         self._closed = False
         self.surface = GratingSurfaceExplorer(field_width_um=10., adjustable_duty=True)
         # Open on an oblique example so the PBC comparison is visible at once.
@@ -50,6 +56,9 @@ class ThinMaskExitFieldExplorer:
         self._update()
 
     def _update(self, change=None):
+        if self._illumination_controls:
+            self._update_illumination(change)
+            return
         if self._closed:
             return
         # The surface view registered its callbacks first, so its data already
@@ -155,6 +164,9 @@ class ThinMaskExitFieldExplorer:
 
     def close(self):
         """Release both owned views and their observers; safe on cell reruns."""
+        if self._illumination_controls:
+            self._close_illumination_view()
+            return
         if self._closed:
             return
         self._closed = True

@@ -6,7 +6,7 @@ description: Reading paths, exercises and interactive Python sessions.
 (three-learning-routes)=
 ## Read, Watch or Explore
 
-Follow the [reading sequence](0_0_Foundations_of_Scalar_Optics.ipynb), browse the [Video Library](video-library.md), or choose a question in [Interactive Experiments](interactive-experiments.md). Each route works independently; none requires completing all 52 notebooks first.
+Follow the [reading sequence](0_0_Foundations_of_Scalar_Optics.ipynb), browse the [Video Library](video-library.md), or choose a question in [Interactive Experiments](interactive-experiments.md). Each route works independently; none requires completing all 54 notebooks first.
 
 For an experiment, predict what will happen, observe a demonstration where available, read the model and assumptions, then change one numerical control at a time. Video viewing and index browsing do not start Python. The numerical lesson explains how to activate its controls.
 

@@ -56,7 +56,7 @@ Reading, browsing this index and selecting videos require no Python session. Num
 
 ## About this book
 
-Scalar theory of grating diffraction explores how optical fields interact with apertures and periodic structures. The 52 notebooks span Chapters 0–9, a closing synthesis and five appendices, connecting physical intuition with mathematical descriptions and numerical experiments.
+Scalar theory of grating diffraction explores how optical fields interact with apertures and periodic structures. The 54 notebooks span Chapters 0–9, a closing synthesis and six appendices, connecting physical intuition with mathematical descriptions and numerical experiments.
 
 The sequence develops scalar wave fields and diffraction orders, then explores evanescent waves, three-dimensional geometry, intensity, interference and field propagation. Numerical grating experiments bring these ideas together, and the closing synthesis connects diffraction to imaging.
 

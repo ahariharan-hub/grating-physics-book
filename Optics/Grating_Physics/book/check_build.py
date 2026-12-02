@@ -6,7 +6,7 @@ import zipfile
 
 import yaml
 from pilot import ROOT, BUILD, PILOT, PAGES, toc_files, scan_public
-from public_content import check_readers, is_public_source
+from public_content import PUBLIC_NOTEBOOKS, check_readers, is_public_source
 
 
 def walk(value):
@@ -72,7 +72,7 @@ if style:
         assert any(p.read_bytes().replace(b'\r\n', b'\n') == css for p in html_root.rglob('*.css')), 'Custom stylesheet missing from the built site.'
     homepage = (html_root / 'index.html').read_text(encoding='utf-8')
     assert 'textbook-hero' in homepage
-    assert '52 notebooks' in homepage and 'Appendices and practical resources' in homepage
+    assert f'{len(PUBLIC_NOTEBOOKS)} notebooks' in homepage and 'Appendices and practical resources' in homepage
     if reader:
         assert 'Reading map' in homepage and 'learning-routes' in homepage
         for label in ('Start with the foundations', 'Open the Video Library', 'Browse interactive experiments'):
