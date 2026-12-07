@@ -14,9 +14,10 @@ from matplotlib.backends.backend_agg import FigureCanvasAgg
 from .grating_intro import GratingSurfaceExplorer, amplitude_grating, _close_widget_tree
 from .plotting import figure_png
 from .thin_mask_illumination import ThinMaskIlluminationMixin
+from .thin_mask_structures import ThinMaskStructureMixin
 
 
-class ThinMaskExitFieldExplorer(ThinMaskIlluminationMixin):
+class ThinMaskExitFieldExplorer(ThinMaskStructureMixin, ThinMaskIlluminationMixin):
     """Add the thin-mask product to the Lesson 2.2 view over a fixed 10 µm.
 
     Period and open duty fraction set the geometry. Wavelength, angle,
@@ -24,10 +25,24 @@ class ThinMaskExitFieldExplorer(ThinMaskIlluminationMixin):
     The period control uses nanometres; plotted lengths use micrometres; A_i=1.
     The comparison repeats the central cell without its inter-cell Bloch phase.
     Set illumination_controls=True for the 9.4 plane/Gaussian waist comparison.
+    Set structure_controls=True for the 9.5 plane-wave mask-structure comparison.
+    Set physical_controls=True for its nm-based six-structure teaching view.
     """
 
-    def __init__(self, *, illumination_controls=False):
+    def __init__(self, *, illumination_controls=False, structure_controls=False, physical_controls=False):
+        if sum((illumination_controls, structure_controls, physical_controls)) > 1:
+            raise ValueError('Choose one explorer control mode.')
+        self._physical_controls = physical_controls
+        if physical_controls:
+            from .fourier_teaching_views import FourierTeachingExplorer
+            self._physical_view = FourierTeachingExplorer('geometry')
+            self.ui = self._physical_view.ui
+            return
+        self._structure_controls = structure_controls
         self._illumination_controls = illumination_controls
+        if structure_controls:
+            self._init_structure_view()
+            return
         if illumination_controls:
             self._init_illumination_view()
             return
@@ -164,6 +179,12 @@ class ThinMaskExitFieldExplorer(ThinMaskIlluminationMixin):
 
     def close(self):
         """Release both owned views and their observers; safe on cell reruns."""
+        if self._physical_controls:
+            self._physical_view.close()
+            return
+        if self._structure_controls:
+            self._close_structure_view()
+            return
         if self._illumination_controls:
             self._close_illumination_view()
             return
@@ -178,6 +199,11 @@ class ThinMaskExitFieldExplorer(ThinMaskIlluminationMixin):
         self.figure = None
         self.data = None
         _close_widget_tree(self.ui)
+
+    def __getattr__(self, name):
+        if name in ('data', 'figure', 'picture', 'controls') and '_physical_view' in self.__dict__:
+            return getattr(self._physical_view, name)
+        raise AttributeError(name)
 
 
 def _png(figure):

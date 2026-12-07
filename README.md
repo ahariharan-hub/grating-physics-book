@@ -22,7 +22,7 @@ The emphasis is on understanding the physics by connecting equations to interact
 
 ## Contents
 
-The textbook currently contains **54 Jupyter notebooks**, organized into:
+The textbook currently contains **55 Jupyter notebooks**, organized into:
 
 | Chapter | Topic |
 |---|---|
@@ -39,7 +39,7 @@ The textbook currently contains **54 Jupyter notebooks**, organized into:
 
 The book also includes a closing synthesis connecting diffraction to imaging, six mathematical and computational appendices, and downloadable Python experiments.
 
-*Chapter 9 contains lessons 9.0–9.4, including thin/thick mask comparisons and Gaussian illumination of a periodic grating.*
+*Chapter 9 contains lessons 9.0–9.5, including thin/thick mask comparisons, Gaussian illumination, and the connection from mask geometry to exit fields and Fourier spectra.*
 
 ## Interactive notebooks
 

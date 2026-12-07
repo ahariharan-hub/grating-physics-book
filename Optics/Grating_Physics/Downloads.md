@@ -7,7 +7,7 @@ Keep the extracted folder structure together.
 | Collection | What you get | Download |
 | --- | --- | --- |
 | Numerical explorers | Editable parameters, focused plots, sliders, Apply and Reset | {download}`Download numerical explorers <downloads/grating_physics_numerical_explorer.zip>` |
-| Worked-out Python scripts | Four section-wise implementations per teaching notebook: inputs, grids, numerical calculation, checks and static plots | {download}`Download Python scripts <downloads/grating_physics_scripts.zip>` |
+| Worked-out Python scripts | Section-wise and case-based implementations: inputs, grids, numerical calculation, checks and static plots | {download}`Download Python scripts <downloads/grating_physics_scripts.zip>` |
 
 ## Numbering and coverage
 
@@ -27,8 +27,8 @@ The numerical-explorer collection has 17 interactive programs. Its chapter files
 | 9.4 | `9_4_gaussian_illumination.py` | Gaussian mask illumination, tilt and grating position |
 
 The numerical chapter explorers provide 36 numbered setups linked to subnotebooks
-0.1–8.3, plus four Gaussian-illumination cases for 9.4. The scripts collection instead provides **148 worked examples**, four for
-each teaching notebook from **0.1 through 9.4**, plus seven specialist solver scripts.
+0.1–8.3, plus four Gaussian-illumination cases for 9.4. The scripts collection instead provides **156 worked examples**: four for
+each teaching notebook from **0.1 through 9.4**, and eight case-based examples for **9.5**, plus seven specialist solver scripts.
 It is organized by chapter, with filenames identifying notebook and example:
 
 ```text
@@ -45,7 +45,7 @@ scripts/
 ```
 
 Each teaching notebook has a **Worked-out examples** section naming and linking
-its four scripts. The [complete script index](Wave_solver_py_scripts/scripts/INDEX.md)
+its scripts. Notebook 9.5 uses eight examples to develop its six grating cases. The [complete script index](Wave_solver_py_scripts/scripts/INDEX.md)
 lists the numerical task of every example. Chapter introductions link the relevant
 index entries; they do not have four separate introductory scripts.
 

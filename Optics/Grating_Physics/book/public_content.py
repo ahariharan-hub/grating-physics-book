@@ -54,6 +54,7 @@ PUBLIC_NOTEBOOKS = (
     '9_2_Sampling_Complex_Fields_and_Their_Spectra.ipynb',
     '9_3_Thin_and_Thick_Mask_Exit_Field_Comparison.ipynb',
     '9_4_Gaussian_Illumination_and_the_Starting_Field.ipynb',
+    '9_5_From_Mask_Geometry_to_Exit_Fields_and_Fourier_Spectra.ipynb',
     'Closing_0_From_Diffraction_to_Imaging.ipynb',
     'Appendix_1_Fourier_Modal_Method_for_Scalar_Grating_Scattering.ipynb',
     'Appendix_2_Numerical_Diffraction_of_Finite_Grating_Illumination.ipynb',

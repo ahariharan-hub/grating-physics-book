@@ -143,6 +143,8 @@ project:
       title: 9.3 Thin and thick mask exit-field comparison
     - file: 9_4_Gaussian_Illumination_and_the_Starting_Field.ipynb
       title: 9.4 Gaussian illumination and the starting field
+    - file: 9_5_From_Mask_Geometry_to_Exit_Fields_and_Fourier_Spectra.ipynb
+      title: 9.5 From mask geometry to exit fields and Fourier spectra
   - title: Closing synthesis
     children:
     - file: Closing_0_From_Diffraction_to_Imaging.ipynb

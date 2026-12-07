@@ -1,7 +1,7 @@
 WORKED-OUT PYTHON EXAMPLES
 
-148 section-wise examples accompany 37 teaching notebooks, 0.1 through 9.4.
-Each notebook has four separate programs for its relevant numerical topics.
+156 section-wise examples accompany 38 teaching notebooks, 0.1 through 9.5.
+Notebooks through 9.4 have four programs each; 9.5 has eight calculation scripts.
 See INDEX.md for the complete catalogue. Seven specialist solver scripts are
 also retained at this folder's top level for deeper material/propagation work.
 
@@ -77,3 +77,36 @@ Requirements: NumPy, SciPy, Matplotlib, and ipywidgets because some existing
 propagation helper imports use it. These examples create no widget interfaces
 and need no Qt binding or Jupyter kernel. Length and wavelength conventions are
 stated in each program; material indices are illustrative rather than calibrated.
+
+9.5 NUMERICAL OPTIONS
+The three finite chapter_9/9_5_*.py cases expose sampling_span, samples, display_span,
+and padding_each_side in INPUT PARAMETERS. Lengths are nm. Sampling span and N
+define dx; display span only crops plots; padding adds 0, N or 3N zeros on each
+side before the origin-corrected FFT. Keep the entire physical mask in the
+sampling span. A clipped mask produces a warning; padding cannot repair it.
+
+9_5_04_infinite_periodic.py computes one-cell Fourier-series coefficients.
+Its options are samples per cell, displayed orders and displayed cells; it does
+not zero-pad the periodic cell. Notebook 9.5 links these scripts alongside the
+interactive explorers instead of duplicating the calculation cells.
+
+FINITE TONE INVERSION
+For 9.5, bars mean the full complement 1-t, including a transparent exterior.
+There is no physical footprint or edge margin. Bars spectra have a unit carrier
+delta minus the openings FT. The FFT uses exit_field - incident for bars, so
+curves and phase show only the localized regular part; the carrier weight uses
+a separate axis. Spatial plots show the full exit field.
+
+9_5_05_finite_compound_cell.py exposes a chosen cell as local_positions and
+local_widths arrays, with editable cell length P and finite cell count K.
+
+9_5_06_finite_chirped_array.py exposes initial_spacing and spacing_change.
+All resulting centre separations must exceed the feature width. Setting the
+spacing change to zero recovers the finite regular array.
+
+9_5_07_infinite_compound_cell.py FFTs one chosen periodic compound cell. Edit
+local_positions, local_widths and P; display_cells affects only the plot.
+
+9_5_08_infinite_chirped_sections.py compares growing sections of one infinite
+bounded chirp with independently chosen FFT padding. Curves are normalized
+finite-section spectra, not an ordinary infinite Fourier transform.

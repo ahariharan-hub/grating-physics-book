@@ -1,9 +1,9 @@
 [
   {
     "file": "grating_physics_numerical_explorer.zip",
-    "sha256": "70145e5f4f08a0c2ee91eb43d92b48b2833ed2a3705247f58e6db53c973ab8e7",
-    "bytes": 480486,
-    "entries": 113,
+    "sha256": "f0ac197b42c3a3fbd30cdce1ad604d65f57613ff017f795c37321e3e8df812c2",
+    "bytes": 516753,
+    "entries": 121,
     "entrypoints": [
       "0_scalar_foundations.py",
       "1_plane_waves.py",
@@ -26,9 +26,9 @@
   },
   {
     "file": "grating_physics_scripts.zip",
-    "sha256": "4d5ce3facff8b31ecfdd123346d054b280c4218891ca0ea7867779bf6d5ad82e",
-    "bytes": 641896,
-    "entries": 249,
+    "sha256": "c40bbaba01ffc3653e0a31aeaaf0dd6c717ee2cfb3a4754f530d0736ad55b92b",
+    "bytes": 698450,
+    "entries": 265,
     "entrypoints": [
       "8_3a_scalar_asm_propagation.py",
       "8_3b_talbot_propagation.py",
@@ -184,7 +184,15 @@
       "chapter_9/9_4_01_gaussian_waist_exit_field.py",
       "chapter_9/9_4_02_analytical_gaussian_spectrum.py",
       "chapter_9/9_4_03_oblique_gaussian_illumination.py",
-      "chapter_9/9_4_04_displaced_grating.py"
+      "chapter_9/9_4_04_displaced_grating.py",
+      "chapter_9/9_5_01_single_slit.py",
+      "chapter_9/9_5_02_double_slit.py",
+      "chapter_9/9_5_03_finite_array.py",
+      "chapter_9/9_5_04_infinite_periodic.py",
+      "chapter_9/9_5_05_finite_compound_cell.py",
+      "chapter_9/9_5_06_finite_chirped_array.py",
+      "chapter_9/9_5_07_infinite_compound_cell.py",
+      "chapter_9/9_5_08_infinite_chirped_sections.py"
     ]
   }
 ]
