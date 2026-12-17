@@ -339,3 +339,20 @@ From Mask Geometry to Exit Fields and Fourier Spectra:
 Finite examples expose spatial sampling and zero-padding choices. Periodic
 examples compute one complete cell without zero-padding. The bounded-chirp
 example compares growing represented sections with numerical padding separately.
+
+<a id="notebook-9-6"></a>
+## Notebook 9.6
+
+- [9_6_01_fixed_rough_mask.py](chapter_9/9_6_01_fixed_rough_mask.py) ? Construct one fixed rough thin mask.
+- [9_6_02_edge_psd.py](chapter_9/9_6_02_edge_psd.py) ? Estimate geometric edge PSD from finite traces.
+- [9_6_03_finite_and_supercell.py](chapter_9/9_6_03_finite_and_supercell.py) ? Compare finite-aperture spectra with supercell coefficients.
+- [9_6_04_intensity_average.py](chapter_9/9_6_04_intensity_average.py) ? Average intensities across coherent mask realizations.
+- [9_6_05_grid_refinement.py](chapter_9/9_6_05_grid_refinement.py) ? Refine pixels at selected supercell harmonics.
+
+<a id="notebook-9-7"></a>
+## Notebook 9.7
+
+- [9_7_01_periodic_asm.py](chapter_9/9_7_01_periodic_asm.py) — Propagate the physical exit field using periodic FFT ASM.
+- [9_7_02_evanescent_contribution.py](chapter_9/9_7_02_evanescent_contribution.py) — Separate the evanescent field from the propagating contribution.
+- [9_7_03_periodic_rs1.py](chapter_9/9_7_03_periodic_rs1.py) — Compare the sampled reduced RS1 kernel with ASM.
+- [9_7_04_replica_convergence.py](chapter_9/9_7_04_replica_convergence.py) — Refine the number of neighbouring periods at fixed spatial sampling.

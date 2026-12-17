@@ -454,7 +454,7 @@ Explore an animated mathematical explanation of time and frequency. In optics, c
 [Load video: Build intuition for Fourier transforms](https://www.youtube-nocookie.com/embed/spUNpyF58BY?playsinline=1)
 :::
 
-[Open original source](https://www.youtube.com/watch?v=spUNpyF58BY) · [Lesson Appendix 4 - Fourier Series, Transforms, and FFTs in Python](/appendix-4-how-to-use-ffts-in-python/) · [Explore numerically](/appendix-4-how-to-use-ffts-in-python/#analytical-ft-to-fft-where-the-scale-factor-comes-from)
+[Open original source](https://www.youtube.com/watch?v=spUNpyF58BY) · [Lesson Appendix 4. Fourier Series, Transforms, and FFTs in Python](/appendix-4-how-to-use-ffts-in-python/) · [Explore numerically](/appendix-4-how-to-use-ffts-in-python/#analytical-ft-to-fft-where-the-scale-factor-comes-from)
 
 ::::
 

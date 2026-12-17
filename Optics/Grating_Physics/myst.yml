@@ -145,6 +145,10 @@ project:
       title: 9.4 Gaussian illumination and the starting field
     - file: 9_5_From_Mask_Geometry_to_Exit_Fields_and_Fourier_Spectra.ipynb
       title: 9.5 From mask geometry to exit fields and Fourier spectra
+    - file: 9_6_Rough_Gratings_and_Diffraction_Spectra.ipynb
+      title: 9.6 Rough gratings and diffraction spectra
+    - file: 9_7_Angular_Spectrum_and_Rayleigh_Sommerfeld_Propagation.ipynb
+      title: 9.7 Angular spectrum and Rayleigh-Sommerfeld propagation
   - title: Closing synthesis
     children:
     - file: Closing_0_From_Diffraction_to_Imaging.ipynb

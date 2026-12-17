@@ -1,7 +1,8 @@
 WORKED-OUT PYTHON EXAMPLES
 
-156 section-wise examples accompany 38 teaching notebooks, 0.1 through 9.5.
-Notebooks through 9.4 have four programs each; 9.5 has eight calculation scripts.
+165 section-wise examples accompany 40 teaching notebooks, 0.1 through 9.7.
+Notebooks through 9.4 have four programs each; 9.5 has eight calculation scripts,
+9.6 has five rough-mask scripts, and 9.7 has four propagation scripts.
 See INDEX.md for the complete catalogue. Seven specialist solver scripts are
 also retained at this folder's top level for deeper material/propagation work.
 
@@ -60,7 +61,7 @@ numerical accuracy; intentionally unresolved grids or different cases may fail
 a check. Read that check before changing its tolerance or expected result.
 Convergence comparisons use a numerical reference, not an exact solution.
 
-The main notebooks have a Worked-out examples section naming their four files.
+The main notebooks have a Worked-out examples section naming their files.
 Chapter introductions serve as indexes; they do not get four duplicate examples.
 The numerical_explorer download remains a separate collection for exploration.
 
@@ -110,3 +111,14 @@ local_positions, local_widths and P; display_cells affects only the plot.
 9_5_08_infinite_chirped_sections.py compares growing sections of one infinite
 bounded chirp with independently chosen FFT padding. Curves are normalized
 finite-section spectra, not an ordinary infinite Fourier transform.
+
+NOTEBOOK 9.6: ROUGH THIN MASKS
+The five scripts cover one fixed coherent mask, finite-trace edge PSD, finite
+aperture versus repeated supercell, intensity averaging and pixel refinement.
+Defaults match the notebook: seed 17, edge RMS 3 nm, correlation length 50 nm,
+independent edges, transmitting reference bands and 2 nm field pixels. The
+refinement example deliberately compares 20, 10, 5, 2 and 1 nm grids. Lengths
+are nm; displayed optical frequencies are cycles/um. No partial coherence or
+material-layer scattering is introduced. Use --no-show and --save-dir figures.
+The averaging script uses q=3 for its running-mean diagnostic, deliberately
+off axis; the notebook panel initially selects q=0. Both use the same ensemble.

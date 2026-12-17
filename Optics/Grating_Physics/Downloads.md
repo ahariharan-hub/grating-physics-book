@@ -27,8 +27,8 @@ The numerical-explorer collection has 17 interactive programs. Its chapter files
 | 9.4 | `9_4_gaussian_illumination.py` | Gaussian mask illumination, tilt and grating position |
 
 The numerical chapter explorers provide 36 numbered setups linked to subnotebooks
-0.1–8.3, plus four Gaussian-illumination cases for 9.4. The scripts collection instead provides **156 worked examples**: four for
-each teaching notebook from **0.1 through 9.4**, and eight case-based examples for **9.5**, plus seven specialist solver scripts.
+0.1–8.3, plus four Gaussian-illumination cases for 9.4. The scripts collection instead provides **165 worked examples**: four for
+each teaching notebook from **0.1 through 9.4**, eight case-based examples for **9.5**, five rough-mask examples for **9.6**, and four propagation examples for **9.7**, plus seven specialist solver scripts.
 It is organized by chapter, with filenames identifying notebook and example:
 
 ```text
@@ -52,7 +52,7 @@ index entries; they do not have four separate introductory scripts.
 These are readable implementations, not wrappers around an explorer. The
 `# %%` sections expose input parameters, coordinate grids, calculations, numerical
 checks, plotting and a summary. Standard NumPy/SciPy operations implement the
-mathematics directly where practical; physical material-grating solves can use
+mathematics directly where practical; physical material-grating solves and shared rough-mask geometry can use
 `wave_optics`. The plotting helper contains no numerical physics.
 
 Additional programs in both collections are `8_3a_scalar_asm_propagation.py` and
